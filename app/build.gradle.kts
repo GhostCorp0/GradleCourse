@@ -2,16 +2,29 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
+}
+
+apply<HelloWorldPlugin>()
+
+class HelloWorldPlugin : Plugin<Project> {
+    override fun apply(target: Project) {
+        println("Hello World")
+    }
+
 }
 
 android {
-    namespace = "com.ghostcorp.gradlecourse"
+    namespace = "com.ghostcorp.dictionaryapp"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.ghostcorp.gradlecourse"
+        applicationId = "com.ghostcorp.dictionaryapp"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -40,6 +53,47 @@ android {
 }
 
 dependencies {
+    // OpenCSV
+    implementation(libs.opencsv)
+
+    // Compose dependencies
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.accompanist.swiperefresh)
+
+    // Compose Nav Destinations
+    implementation(libs.core)
+    ksp(libs.ksp)
+
+    //Dagger - Hilt
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.android.compiler)
+    // Remove these deprecated dependencies:
+    // implementation(libs.androidx.hilt.lifecycle.viewmodel)
+    // kapt(libs.androidx.hilt.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
+
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.moshi)
+    implementation(libs.okhttp)
+    implementation(libs.logging.interceptor)
+
+    // Room
+    implementation(libs.androidx.room.runtime)
+    kapt(libs.androidx.room.compiler)
+
+    // Kotlin Extensions and Coroutines support for Room
+    implementation(libs.androidx.room.ktx)
+
+    implementation(libs.moshi)
+    kapt (libs.moshi.codegen)
+
+    implementation(libs.gson)
+
+    implementation(libs.converter.gson)
+
+    implementation(libs.accompanist.flowlayout)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
